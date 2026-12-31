@@ -85,11 +85,25 @@ jobs:
             --commit 8a165037314818e6d6b93dc165841e5582063a74
       - name: Necessary offline upstream tests, not the full suite
         shell: bash
+        env:
+          CI_EXTRAS: dev,test
+          PIP_CONSTRAINT: ${{ github.workspace }}/.github/ci/constraints.txt
+          SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYQLIB: "0.9.8.dev0"
         run: |
           set -euo pipefail
           # Match the normal upstream source-test working directory so that
           # spawned workers resolve the review-anchored tests package.
           cd "$RUNNER_TEMP/qlib-main-src"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            venv_bin="$(cygpath -u "$RUNNER_TEMP/qlib-main-venv/Scripts")"
+          else
+            venv_bin="$RUNNER_TEMP/qlib-main-venv/bin"
+          fi
+          export PATH="$venv_bin:$PATH"
+          # These source tests use the same editable build/install contract as
+          # upstream CI, including compiled extensions and worker imports.
+          make ci-install
+          "$PYTHON_BIN" -m pip check
           "$PYTHON_BIN" -m pytest -q \
             "$RUNNER_TEMP/qlib-main-src/tests/test_ci_configuration.py" \
             "$RUNNER_TEMP/qlib-main-src/tests/security/test_module_loading.py" \

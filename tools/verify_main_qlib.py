@@ -85,7 +85,12 @@ def main() -> None:
     assert (provider / "instruments" / "all.txt").is_file()
     binary = provider / "features" / symbols[0].lower() / "close.day.bin"
     raw = np.fromfile(binary, dtype="<f4")
-    assert raw[0] == 0 and raw.size == len(dates), raw
+    # dump_bin.py prepends the calendar start index, then the float32 values.
+    # It is a header in the storage layout, not the first observed close.
+    expected_close = [11.0, 11.25, 11.5, np.nan, 12.0, 12.25, 12.5, 12.75, 13.0, 13.25, 13.5, 13.75]
+    assert raw[0] == 0, "the storage start index must be the first calendar day"
+    assert raw.size == len(dates) + 1, (raw.size, len(dates))
+    np.testing.assert_allclose(raw[1:], expected_close, equal_nan=True)
     record("current-main-real-dump-structure-scheme-little-endian")
 
     from qlib.data import D

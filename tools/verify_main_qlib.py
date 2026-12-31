@@ -50,7 +50,9 @@ def main() -> None:
     values = np.array([1.0, 2.0, 4.0], dtype=np.float64)
     assert rolling.rolling_mean(values, 2).dtype == np.float64
     assert expanding.expanding_mean(values).dtype == np.float64
-    np.testing.assert_allclose(rolling.rolling_mean(values, 2), [np.nan, 1.5, 3.0], equal_nan=True)
+    # Current main's Cython Rolling/Mean prefix returns the available mean.
+    # Validate that actual contract, not an older Qlib initial-NaN convention.
+    np.testing.assert_allclose(rolling.rolling_mean(values, 2), [1.0, 1.5, 3.0])
     np.testing.assert_allclose(expanding.expanding_mean(values), [1.0, 1.5, 7.0 / 3.0])
     record("native-cython-rolling-expanding-call")
 

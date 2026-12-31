@@ -210,7 +210,9 @@ class QlibInstrumentTests(unittest.TestCase):
             path = provider / "instruments" / "synthetic.txt"
             payload = path.read_bytes()
             lines = payload.decode("utf-8").splitlines()
-            self.assertEqual(path, Path(metadata["path"]))
+            # A Windows temp path can be reached through its 8.3 alias.
+            # The contract is the same resolved file, not an incidental alias.
+            self.assertEqual(Path(metadata["path"]).resolve(), path.resolve())
             self.assertEqual(len(lines), 4)
             self.assertTrue(all(len(line.split("\t")) == 3 for line in lines))
             self.assertEqual(lines[0], "sh600000\t2024-01-01\t2024-01-31")

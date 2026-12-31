@@ -1,0 +1,2 @@
+# Vendored files carry canonical LF byte hashes in UPSTREAM.json.
+src/ftshare_qlib/vendor/** text eol=lf

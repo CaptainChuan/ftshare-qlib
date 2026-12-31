@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping with this personal community adapter. Contributions are welcome as reviewable, reproducible changes; they are not an invitation to treat this project as an official Qlib or FTShare integration.
+Thank you for helping with this personal community adapter. Contributions are welcome as reviewable, reproducible changes; they are not an invitation to treat this project as an official Qlib or FtShare integration.
 
 ## Before opening a change
 
@@ -31,6 +31,6 @@ When the CLI or packaging changes, re-check all of the following together:
 
 ## Documentation and licensing
 
-Use English for the public README and concise user-facing instructions; add Chinese clarification to `docs/` when it helps avoid a data-rights or reproducibility misunderstanding. Keep the adapter's own source under the MIT license and preserve third-party notices and provenance for Qlib helper files. Qlib and the FTShare SDK being MIT licensed does not grant rights to redistribute FTShare data.
+Use English for the public README and concise user-facing instructions; add Chinese clarification to `docs/` when it helps avoid a data-rights or reproducibility misunderstanding. Keep the adapter's own source under the MIT license and preserve third-party notices and provenance for Qlib helper files. Qlib and the FtShare SDK being MIT licensed does not grant rights to redistribute FtShare data.
 
 The personal invitation URL may appear only in `README.md` and `docs/ftshare-access.md`, with the maintainer-personal/non-official disclaimer immediately next to it. Do not repeat that URL in source, examples, hand-written package metadata declarations, upstream RFC/PR text or other documentation. Distribution metadata reproduced from that explicitly disclosed community README is the same README section, not an invitation inserted into SDK code or an upstream contribution.

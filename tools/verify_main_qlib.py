@@ -29,6 +29,10 @@ def expects(exception, callback, name: str) -> None:
         raise AssertionError(f"expected {exception.__name__}: {name}")
 
 
+class NotAllowlisted:
+    """A serializable synthetic type that is not in Qlib's pickle allowlist."""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True, type=Path)
@@ -142,8 +146,6 @@ def main() -> None:
         pd.testing.assert_frame_equal(restricted_pickle_load(stream), safe)
     record("restricted-dataframe-load")
     import pickle
-    class NotAllowlisted:
-        pass
     with pickle_file.open("wb") as stream:
         pickle.dump(NotAllowlisted(), stream)
     def denied():

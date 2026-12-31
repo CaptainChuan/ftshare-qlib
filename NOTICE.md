@@ -16,7 +16,7 @@ Qlib's MIT license and Microsoft copyright are retained at
 - Project: <https://github.com/microsoft/qlib>
 - Qlib is not the maintainer of this community adapter and does not endorse it.
 
-## FTShare
+## FtShare
 
 The separately installed `ftshare` Python SDK is an external dependency. Its
 source code is **not** copied into this repository.
@@ -24,8 +24,8 @@ source code is **not** copied into this repository.
 - Project: <https://github.com/ftshare-lab/FTShare-python-sdk>
 - SDK license: <https://github.com/ftshare-lab/FTShare-python-sdk/blob/main/LICENSE>
 
-The SDK's MIT software license is not a license to redistribute FTShare market
+The SDK's MIT software license is not a license to redistribute FtShare market
 data, API responses, caches, trained models or service credentials. This
-repository intentionally contains none of those assets. Users access FTShare
-under their own accounts, keys and applicable FTShare service terms. This
-community project is not an official FTShare product.
+repository intentionally contains none of those assets. Users access FtShare
+under their own accounts, keys and applicable FtShare service terms. This
+community project is not an official FtShare product.

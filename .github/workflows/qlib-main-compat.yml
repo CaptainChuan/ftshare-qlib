@@ -85,6 +85,10 @@ jobs:
             --commit 8a165037314818e6d6b93dc165841e5582063a74
       - name: Necessary offline upstream tests, not the full suite
         shell: bash
+        env:
+          # Spawned workers unpickle the upstream tests module. Expose only the
+          # same pinned source root used by the normal upstream source-test CI.
+          PYTHONPATH: "$RUNNER_TEMP/qlib-main-src"
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"

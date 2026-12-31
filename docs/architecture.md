@@ -3,7 +3,7 @@
 ## Layers
 
 1. **Configuration** — a user-authored JSON/TOML file declares a bounded date window, an explicit static demo universe and local output paths.
-2. **Transport** — the adapter calls FTShare through the Python SDK, retaining request identity and response provenance in a user-owned raw cache. It does not expose or serialize the API key.
+2. **Transport** — the adapter calls FtShare through the Python SDK, retaining request identity and response provenance in a user-owned raw cache. It does not expose or serialize the API key.
 3. **Standard layer** — source bars, adjustment observations and the exchange calendar are checked for identity, pagination, duplicate dates, numeric validity and date coverage; validated records become one-symbol Parquet files plus a local DuckDB table.
 4. **Qlib export** — the pinned helper scripts write to a temporary provider directory; publication occurs only after structural checks and a readback/health gate.
 5. **Research** — Qlib consumes the local provider. Research artifacts remain in the user workspace and are not part of the public package.

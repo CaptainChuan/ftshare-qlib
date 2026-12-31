@@ -88,7 +88,9 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          "$PYTHON_BIN" -m pytest -q \
+          # Keep source tests isolated from the same-named installed qlib.tests
+          # package, without substituting older binaries or changing assertions.
+          "$PYTHON_BIN" -m pytest -q --import-mode=importlib \
             "$RUNNER_TEMP/qlib-main-src/tests/test_ci_configuration.py" \
             "$RUNNER_TEMP/qlib-main-src/tests/security/test_module_loading.py" \
             "$RUNNER_TEMP/qlib-main-src/tests/security/test_expression_parser.py" \

@@ -85,16 +85,12 @@ jobs:
             --commit 8a165037314818e6d6b93dc165841e5582063a74
       - name: Necessary offline upstream tests, not the full suite
         shell: bash
-        env:
-          # Spawned workers unpickle the upstream tests module. Expose only the
-          # same pinned source root used by the normal upstream source-test CI.
-          PYTHONPATH: "$RUNNER_TEMP/qlib-main-src"
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          # Keep source tests isolated from the same-named installed qlib.tests
-          # package, without substituting older binaries or changing assertions.
-          "$PYTHON_BIN" -m pytest -q --import-mode=importlib \
+          # Match the normal upstream source-test working directory so that
+          # spawned workers resolve the review-anchored tests package.
+          cd "$RUNNER_TEMP/qlib-main-src"
+          "$PYTHON_BIN" -m pytest -q \
             "$RUNNER_TEMP/qlib-main-src/tests/test_ci_configuration.py" \
             "$RUNNER_TEMP/qlib-main-src/tests/security/test_module_loading.py" \
             "$RUNNER_TEMP/qlib-main-src/tests/security/test_expression_parser.py" \

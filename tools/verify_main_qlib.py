@@ -153,7 +153,7 @@ def main() -> None:
             restricted_pickle_load(stream)
     expects(pickle.UnpicklingError, denied, "restricted-custom-class-no-fallback")
 
-    from qlib.utils import R
+    from qlib.workflow import R
     with R.start(uri=(work / "mlruns").as_uri(), experiment_name="synthetic-restricted-load"):
         R.save_objects(**{"frame.pkl": safe})
         reloaded = R.load_object("frame.pkl")

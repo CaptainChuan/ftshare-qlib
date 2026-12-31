@@ -1,0 +1,91 @@
+name: qlib-current-main-compat
+
+on:
+  workflow_dispatch:
+    inputs:
+      qlib_commit:
+        description: Full reviewed Qlib commit to build
+        required: true
+        default: 8a165037314818e6d6b93dc165841e5582063a74
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  offline-compat:
+    name: current main wheel / ${{ matrix.os }} / Python 3.12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    env:
+      MLFLOW_ALLOW_FILE_STORE: "true"
+      PYTHONUTF8: "1"
+      FTSHARE_API_KEY: ""
+      PYTHONPATH: ""
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Confirm reviewed full SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          case '${{ inputs.qlib_commit }}' in
+            8a165037314818e6d6b93dc165841e5582063a74) ;;
+            *) echo 'A different upstream commit requires a new compatibility review.'; exit 1 ;;
+          esac
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: microsoft/qlib
+          ref: 8a165037314818e6d6b93dc165841e5582063a74
+          path: qlib-main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Create isolated short-path environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/prepare_main_source.py --upstream qlib-main --destination "$RUNNER_TEMP/qlib-main-src" --commit 8a165037314818e6d6b93dc165841e5582063a74
+          python -c "import os, pathlib, venv; root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'qlib-main-venv'; venv.create(root, with_pip=True); scripts = root / ('Scripts' if os.name == 'nt' else 'bin'); pathlib.Path(os.environ['GITHUB_PATH']).open('a').write(str(scripts) + '\n')"
+          python -m pip install --upgrade pip build
+      - name: Build and install the actual main wheel
+        shell: bash
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/.github/ci/constraints.txt
+          # The filtered copy intentionally contains no .git metadata.
+          SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYQLIB: "0.9.8.dev0"
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qlib-main-src"
+          python -m build --wheel --outdir "$RUNNER_TEMP/qlib-dist"
+          python -m pip install "$RUNNER_TEMP"/qlib-dist/*.whl pytest
+          python -m pip check
+      - name: Synthetic provider, native, trust and recorder checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/tools/verify_main_qlib.py" \
+            --source "$RUNNER_TEMP/qlib-main-src" \
+            --work "$RUNNER_TEMP/qlib-main-smoke" \
+            --commit 8a165037314818e6d6b93dc165841e5582063a74
+      - name: Necessary offline upstream tests, not the full suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m pytest -q \
+            "$RUNNER_TEMP/qlib-main-src/tests/test_ci_configuration.py" \
+            "$RUNNER_TEMP/qlib-main-src/tests/security/test_module_loading.py" \
+            "$RUNNER_TEMP/qlib-main-src/tests/security/test_expression_parser.py" \
+            "$RUNNER_TEMP/qlib-main-src/qlib/tests/test_config_validation.py"
+      - name: Report precisely bounded provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m pip freeze
+          echo 'Full upstream 25+25+25 matrix was not run by this focused workflow.'

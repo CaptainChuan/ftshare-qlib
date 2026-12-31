@@ -1,0 +1,12 @@
+# Numeric compatibility is shared with the adapter dependency declaration.
+# Let pip resolve NumPy, SciPy, CVXPY and their native solvers together.
+numpy>=1.26,<2
+# Current Qlib main .github/ci/test-requirements.txt uses this SciPy bound.
+scipy<=1.15.3
+
+# Bounds from Qlib main 8a165037314818e6d6b93dc165841e5582063a74.
+mlflow<3.13
+filelock>=3.16.0,<3.30
+fastjsonschema<2.22; python_version < "3.10"
+plotly<7
+lxml<6.1.3

@@ -1,0 +1,34 @@
+{
+  "asset_type": "etf",
+  "universe_kind": "explicit_static_demo_not_PIT",
+  "universe": [
+    "510300.SH",
+    "159915.SZ"
+  ],
+  "start_date": "2025-01-02",
+  "end_date": "2025-01-31",
+  "workers": 2,
+  "minute": {
+    "start_date": "2025-01-02",
+    "end_date": "2025-01-31"
+  },
+  "research": {
+    "orders_enabled": false,
+    "external_publish_enabled": false,
+    "train_end": "2025-01-17",
+    "validation_end": "2025-01-24",
+    "test_end": "2025-01-31",
+    "label_horizon": 5,
+    "seed": 7,
+    "top_k": 1,
+    "commission_bps": 0,
+    "slippage_bps": 0,
+    "rebalance": "weekly"
+  },
+  "paths": {
+    "raw_dir": "etf_raw",
+    "staging_dir": "etf_staging",
+    "provider_dir": "etf_provider",
+    "report_dir": "etf_reports"
+  }
+}

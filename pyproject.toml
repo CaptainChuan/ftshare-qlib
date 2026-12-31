@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ftshare-qlib"
+version = "0.1.0"
+description = "Community, unofficial FtShare daily data adapter for local Qlib research"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = [
+  "ftshare==1.0.25",
+  "numpy>=1.26,<2",
+  "pandas>=2.2,<3",
+  "requests>=2.31",
+  "pyarrow>=17,<18",
+  "duckdb>=1.1",
+]
+
+[project.optional-dependencies]
+qlib = ["pyqlib==0.9.7", "lightgbm==4.6.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ftshare-qlib = "ftshare_qlib.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/CaptainChuan/ftshare-qlib"
+Source = "https://github.com/CaptainChuan/ftshare-qlib"
+Issues = "https://github.com/CaptainChuan/ftshare-qlib/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ftshare_qlib = [
+  "vendor/qlib-0.9.7/UPSTREAM.json",
+  "vendor/qlib-0.9.7/LICENSE",
+  "vendor/qlib-0.9.7/scripts/*.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

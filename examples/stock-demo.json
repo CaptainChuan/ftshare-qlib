@@ -1,0 +1,18 @@
+{
+  "asset_type": "stock",
+  "universe_kind": "explicit_static_demo_not_PIT",
+  "universe": [
+    "600000.SH",
+    "000001.SZ"
+  ],
+  "start_date": "2025-01-02",
+  "end_date": "2025-01-31",
+  "adjustment_mode": "daily_factors",
+  "workers": 2,
+  "paths": {
+    "raw_dir": "raw",
+    "staging_dir": "staging",
+    "provider_dir": "provider",
+    "report_dir": "reports"
+  }
+}

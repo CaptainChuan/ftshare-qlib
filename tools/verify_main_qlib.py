@@ -97,8 +97,13 @@ def main() -> None:
     qlib.init(provider_uri=str(provider), expression_cache=None, dataset_cache=None)
     assert len(D.calendar(freq="day")) == len(dates)
     actual = D.features(symbols, ["$close", "Mean($close, 2)"], freq="day", disk_cache=False)
-    assert len(actual.loc[symbols[0]]) == len(dates) - 1
-    assert np.isnan(actual.loc[symbols[0]].iloc[3]["$close"])
+    # The local provider retains the complete calendar, with a missing
+    # observation represented by NaN rather than silently removed or filled.
+    observed = actual.loc[symbols[0], "$close"]
+    assert observed.index.equals(pd.DatetimeIndex(dates)), observed.index.to_list()
+    assert observed.index.nunique() == len(dates)
+    assert np.isnan(observed.iloc[3])
+    assert observed.notna().sum() == len(dates) - 1
     assert actual.loc[symbols[0]].iloc[4]["Mean($close, 2)"] > 0
     assert len(actual.loc[symbols[1]]) == len(dates)
     bounded = D.features(symbols, ["$close"], start_time=dates[4], end_time=dates[7], freq="day")

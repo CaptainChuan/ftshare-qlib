@@ -57,7 +57,16 @@ py -3.12 -m venv .venv
 
 The command is a normal package installation, not an editable checkout or an instruction to reuse an internal data warehouse. Repository publication does not imply Qlib or FTShare endorsement. For development-specific tests, use a separate virtual environment and a dataset you are authorized to access; never assume a full historical universe, continuous PIT, or unrestricted data quotas.
 
-The command installs declared development and Qlib dependencies normally, rather than as an editable source-tree import. Public SDK selection is already pinned by the package. Support is declared for Python 3.10–3.12, with Python 3.12 as the primary verified environment. For development, use `pip install -e ".[dev,qlib]"` in your own isolated environment.
+The command installs declared development and Qlib dependencies normally, rather than as an editable source-tree import. The optional Qlib path deliberately pins `pyqlib==0.9.7`; it is not a claim that current Qlib `main` has passed all checks. Support is declared for Python 3.10–3.12, with Python 3.12 as the primary verified environment. For development, use `pip install -e ".[dev,qlib]"` in your own isolated environment.
+
+On Linux/macOS, the corresponding commands are:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install ".[dev,qlib]"
+```
+
 
 ## First run: offline/developer mock path
 

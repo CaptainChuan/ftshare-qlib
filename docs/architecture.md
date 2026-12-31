@@ -31,7 +31,7 @@ The public target command is:
 ftshare-qlib --workspace <workspace> fetch --config <config>
 ```
 
-The current source exposes the `ftshare-qlib` entry point and global `--workspace`; `run --fetch` is the explicit network opt-in for the composite pipeline. Core wheel-install mock tests have passed without network access, but the optional Qlib extra and full Qlib pipeline remain unverified. Before publishing a new test-pass statement, re-read `src/ftshare_qlib/cli.py`, `pyproject.toml` and the installed `--help` output together.
+The current source exposes the `ftshare-qlib` entry point and global `--workspace`; `run --fetch` is the explicit network opt-in for the composite pipeline. Core wheel-install mock tests and the bounded Qlib 0.9.7 / real-data checks described in `docs/VERSIONS.md` do not replace current-main or official full-pipeline acceptance. Before publishing a new test-pass statement, re-read `src/ftshare_qlib/cli.py`, `pyproject.toml` and the installed `--help` output together.
 
 ## Safety properties
 

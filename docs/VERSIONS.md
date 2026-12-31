@@ -17,7 +17,7 @@ This document separates the public adapter's verified baseline from historical i
 | Credentials | `FTSHARE_API_KEY` in the user's environment only |
 | Network boundary | Explicit `fetch` subcommand or `run --fetch`; default/cache-only behavior is required |
 
-The current source aligns the `ftshare-qlib` distribution/console entry point, global `--workspace`, and `ftshare==1.0.25` dependency. The `fetch` subcommand is an explicit network operation; the composite `run` command requires `--fetch` for network access. A clean non-editable wheel install of the core package passed 159 tests and 97 subtests without network access; `pip check` was clean and two pandas warnings were non-failing. The optional `[qlib]` extra, full Qlib pipeline and real FTShare fetch remain unverified.
+The current source aligns the `ftshare-qlib` distribution/console entry point, global `--workspace`, and `ftshare==1.0.25` dependency. The `fetch` subcommand is an explicit network operation; the composite `run` command requires `--fetch` for network access. A clean non-editable wheel install of the core package passed 159 tests and 97 subtests without network access; `pip check` was clean and two pandas warnings were non-failing. The optional Qlib 0.9.7 extra is also installed and exercised below. Current-main native building and the official upstream full pipeline remain separate acceptance gates rather than implied consequences of those bounded checks.
 
 ## Bounded, independently executed checks
 

@@ -14,7 +14,7 @@
 
 ## Explicitly excluded
 
-- FTShare raw responses, daily or minute bars, factor snapshots, ETF baskets, NAV/share files, PIT/OLE downloads and any real observation cache.
+- FtShare raw responses, daily or minute bars, factor snapshots, ETF baskets, NAV/share files, PIT/OLE downloads and any real observation cache.
 - Internal reports, evidence summaries, customer data, credentials, virtual environments, provider binaries and model files.
 - A historical index membership claim, a complete non-ST/tradable universe, a survivorship-free PIT guarantee or a real-execution guarantee.
 - Backtest returns, rankings, recommendations, account results, order records or any promise of future performance.

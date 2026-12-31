@@ -45,7 +45,10 @@ jobs:
           python tools/build_public_dist.py --root . --work "$RUNNER_TEMP/ftshare-public-build" --dist-dir "$RUNNER_TEMP/ftshare-dist"
       - name: Install wheel with complete offline test dependencies
         shell: bash
-        run: python -m pip install "$RUNNER_TEMP"/ftshare-dist/*.whl"[dev,qlib]"
+        run: |
+          set -euo pipefail
+          wheel="$(python -c "import os; from pathlib import Path; wheels = list((Path(os.environ['RUNNER_TEMP']) / 'ftshare-dist').glob('*.whl')); assert len(wheels) == 1; print(wheels[0])")"
+          python -m pip install "${wheel}[dev,qlib]"
       - name: Run core tests offline, without credentials or source imports
         shell: bash
         env:
@@ -96,7 +99,8 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade pip build
           python tools/build_public_dist.py --root . --wheel-only --work "$RUNNER_TEMP/ftshare-public-build" --dist-dir "$RUNNER_TEMP/ftshare-dist"
-          python -m pip install "$RUNNER_TEMP"/ftshare-dist/*.whl"[qlib]"
+          wheel="$(python -c "import os; from pathlib import Path; wheels = list((Path(os.environ['RUNNER_TEMP']) / 'ftshare-dist').glob('*.whl')); assert len(wheels) == 1; print(wheels[0])")"
+          python -m pip install "${wheel}[qlib]"
           python -m pip check
       - name: Exercise real dump/readback and synthetic Alpha158
         shell: bash

@@ -1,8 +1,8 @@
-# FTShare → Qlib community connector
+# FtShare → Qlib community connector
 
-This is a **personal, community-maintained and unofficial** project by CaptainChuan. It is not an official Qlib data source or integration, not an official FTShare product, and does not imply endorsement by Qlib or FTShare. The project is maintained at [`CaptainChuan/ftshare-qlib`](https://github.com/CaptainChuan/ftshare-qlib), independently of Qlib's core repository.
+This is a **personal, community-maintained and unofficial** project by CaptainChuan. It is not an official Qlib data source or integration, not an official FtShare product, and does not imply endorsement by Qlib or FtShare. The project is maintained at [`CaptainChuan/ftshare-qlib`](https://github.com/CaptainChuan/ftshare-qlib), independently of Qlib's core repository.
 
-The adapter turns explicitly requested FTShare daily observations into a locally validated Qlib provider for research. It does not place orders, manage accounts, host credentials, proxy user keys, or promise strategy performance.
+The adapter turns explicitly requested FtShare daily observations into a locally validated Qlib provider for research. It does not place orders, manage accounts, host credentials, proxy user keys, or promise strategy performance.
 
 ## Data flow
 
@@ -32,8 +32,8 @@ The data path is intentionally local. A user chooses the workspace, creates and 
 - A configured stock or ETF list is an **explicit static demo universe**, not historical index membership, not PIT, and not a claim of a tradable universe.
 - No bundled market data, raw API response, PIT/OLE observation, model artifact, backtest result, account data or performance claim.
 - No live trading, order routing, broker integration, portfolio recommendation or investment advice.
-- Qlib and the FTShare Python SDK are MIT-licensed projects, but data access and redistribution rights are separate. Check the applicable FTShare terms and the rights for any downloaded data before sharing it.
-- The FTShare SDK is an installed dependency (`ftshare==1.0.25`), not copied or vendored into this community repository.
+- Qlib and the FtShare Python SDK are MIT-licensed projects, but data access and redistribution rights are separate. Check the applicable FtShare terms and the rights for any downloaded data before sharing it.
+- The FtShare SDK is an installed dependency (`ftshare==1.0.25`), not copied or vendored into this community repository.
 - The pinned Qlib 0.9.7 scripts under `src/ftshare_qlib/vendor/` are provenance-preserving helper copies; they do not mean that the current `main` branch has been tested against the complete Qlib distribution.
 
 ## Verified evidence and boundaries
@@ -55,7 +55,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install ".[dev,qlib]"
 ```
 
-The command is a normal package installation, not an editable checkout or an instruction to reuse an internal data warehouse. Repository publication does not imply Qlib or FTShare endorsement. For development-specific tests, use a separate virtual environment and a dataset you are authorized to access; never assume a full historical universe, continuous PIT, or unrestricted data quotas.
+The command is a normal package installation, not an editable checkout or an instruction to reuse an internal data warehouse. Repository publication does not imply Qlib or FtShare endorsement. For development-specific tests, use a separate virtual environment and a dataset you are authorized to access; never assume a full historical universe, continuous PIT, or unrestricted data quotas.
 
 The command installs declared development and Qlib dependencies normally, rather than as an editable source-tree import. The optional Qlib path deliberately pins `pyqlib==0.9.7`; it is not a claim that current Qlib `main` has passed all checks. Support is declared for Python 3.10–3.12, with Python 3.12 as the primary verified environment. For development, use `pip install -e ".[dev,qlib]"` in your own isolated environment.
 
@@ -78,7 +78,7 @@ Start with the offline test suite; it does not need an API key and does not make
 
 Use `examples/stock-demo.json` or `examples/etf-demo.json` only as a clean, explicit static demo configuration. The example symbols are placeholders for an educational smoke path; they are not PIT constituents and do not contain internal observations or performance evidence.
 
-## Real FTShare path (explicit opt-in)
+## Real FtShare path (explicit opt-in)
 
 The public workspace contract is:
 
@@ -100,9 +100,9 @@ Never put a key in JSON, shell history, source, reports, issue text, screenshots
 
 The installed `ftshare-qlib` command exposes a global `--workspace`. Output and reports belong to that workspace or explicitly permitted user-selected paths, not to the installed package directory. Network calls require the `fetch` subcommand or an explicit `--fetch`; a plain `run` remains cache-only. See the bounded validation results above; hosted current-main and full-pipeline acceptance are tracked separately.
 
-## Personal FTShare access
+## Personal FtShare access
 
-If you need real FTShare data, register through FTShare's official channels or use the following optional link: **[CaptainChuan's personal invitation link](https://ftai.chat/invite?referral=GPGMXXJHZJ)**. This is the maintainer's personal invitation link, **not** an FTShare or Qlib official recommendation, partnership or endorsement; benefits and campaign terms follow FTShare's official rules in effect at the time.
+If you need real FtShare data, register through FtShare's official channels or use the following optional link: **[CaptainChuan's personal invitation link](https://ftai.chat/invite?referral=GPGMXXJHZJ)**. This is the maintainer's personal invitation link, **not** an FtShare or Qlib official recommendation, partnership or endorsement; benefits and campaign terms follow FtShare's official rules in effect at the time.
 
 ## Read the local result back into Qlib
 

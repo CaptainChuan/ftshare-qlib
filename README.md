@@ -13,7 +13,7 @@ offline fixtures / developer mocks
 user config + user workspace
           │  explicit fetch / run --fetch only
           ▼
-FTShare API via ftshare==1.0.25
+FtShare API via ftshare==1.0.25
           ▼
 request-keyed raw cache (local, user-owned)
           ▼
@@ -89,7 +89,7 @@ ftshare-qlib --workspace <your-data-directory> fetch --config <your-config.json>
 The `fetch` subcommand is itself the explicit network operation. For the composite pipeline, network access is opt-in with `run --fetch`; a plain `run` remains cache-only. A user-owned key is read from the environment only:
 
 ```powershell
-$env:FTSHARE_API_KEY = Read-Host 'FTShare API key (kept in this shell only)'
+$env:FTSHARE_API_KEY = Read-Host 'FtShare API key (kept in this shell only)'
 $workspace = Join-Path $env:TEMP 'ftshare-qlib-workspace'
 ftshare-qlib --workspace $workspace fetch --config examples\stock-demo.json
 # Or run the complete pipeline with explicit network opt-in:

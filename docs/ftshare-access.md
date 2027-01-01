@@ -18,7 +18,7 @@
 user shell / secret manager
           │ FTSHARE_API_KEY
           ▼
-local adapter process ── explicit fetch / run --fetch ──> FTShare API
+local adapter process ── explicit fetch / run --fetch ──> FtShare API
           │
           ├─ no key in config/manifest/report
           └─ no hosted proxy, telemetry or credential service
